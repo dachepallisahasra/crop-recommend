@@ -44,6 +44,8 @@ elif DATABASE_URL.startswith("mysql://"):
         "mysql+pymysql://",
         1
     )
+
+print("Database driver:", DATABASE_URL.split("://")[0])
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
