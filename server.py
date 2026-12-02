@@ -31,7 +31,12 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "mysql+pymysql://root:Pramisri%402008@127.0.0.1:3306/crop_recommender"
 )
-
+if DATABASE_URL.startswith("mysql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "mysql://",
+        "mysql+pymysql://",
+        1
+    )
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
